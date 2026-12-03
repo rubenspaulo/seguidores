@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" fill="none">
+  <title>Conexões de seguidores</title>
+  <desc>Ícone de duas pessoas conectadas por setas circulares, representando a comparação entre seguidores, seguindo e conexões mútuas.</desc>
+  <defs>
+    <linearGradient id="accent" x1="22" y1="22" x2="106" y2="106" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#8B5CF6"/>
+      <stop offset="1" stop-color="#EC4899"/>
+    </linearGradient>
+  </defs>
+  <rect x="6" y="6" width="116" height="116" rx="30" fill="#171827"/>
+  <path d="M39 50.5C39 42.492 45.492 36 53.5 36C61.508 36 68 42.492 68 50.5C68 58.508 61.508 65 53.5 65C45.492 65 39 58.508 39 50.5Z" fill="url(#accent)"/>
+  <path d="M27 91.5C27 79.626 36.626 70 48.5 70H58.5C70.374 70 80 79.626 80 91.5V94H27V91.5Z" fill="url(#accent)"/>
+  <path d="M72 48.5C72 41.596 77.596 36 84.5 36C91.404 36 97 41.596 97 48.5C97 55.404 91.404 61 84.5 61C77.596 61 72 55.404 72 48.5Z" fill="#F9A8D4"/>
+  <path d="M77.5 68H88.5C97.613 68 105 75.387 105 84.5V87H82.5C81.417 79.568 77.967 73.008 72.94 68.14C74.4 68.048 75.921 68 77.5 68Z" fill="#F9A8D4"/>
+  <path d="M31 26.5C41.2 18.7 54.7 16.7 66.8 21.3" stroke="url(#accent)" stroke-width="4" stroke-linecap="round"/>
+  <path d="M61.5 14.5L69 22L59.5 27" stroke="url(#accent)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M97 101.5C86.8 109.3 73.3 111.3 61.2 106.7" stroke="url(#accent)" stroke-width="4" stroke-linecap="round"/>
+  <path d="M66.5 113.5L59 106L68.5 101" stroke="url(#accent)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="64" cy="64" r="5" fill="#FFFFFF" stroke="#171827" stroke-width="2"/>
+</svg>

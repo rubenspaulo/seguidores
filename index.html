@@ -1,0 +1,1048 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#181824" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta
+      name="apple-mobile-web-app-status-bar-style"
+      content="black-translucent"
+    />
+    <meta name="apple-mobile-web-app-title" content="Seguidores" />
+    <title>Seguidores</title>
+    <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+    <link rel="apple-touch-icon" href="./icon.svg" />
+    <link rel="manifest" href="./manifest.json" />
+    <style>
+      :root {
+        --bg: #181824;
+        --surface: #1f1f2e;
+        --surface-high: #27273a;
+        --surface-highest: #313148;
+        --border: rgba(232, 234, 240, 0.12);
+        --border-strong: rgba(232, 234, 240, 0.22);
+        --text: #eceef4;
+        --muted: #a4abb8;
+        --primary: #8ab4f8;
+        --primary-container: rgba(138, 180, 248, 0.16);
+        --on-primary-container: #d2e3fc;
+        --mutual: #81c995;
+        --mutual-bg: rgba(129, 201, 149, 0.16);
+        --only-me: #fdd663;
+        --only-me-bg: rgba(253, 214, 99, 0.16);
+        --only-them: #78d9ec;
+        --only-them-bg: rgba(120, 217, 236, 0.16);
+        --cf: #81c995;
+        --cf-bg: rgba(129, 201, 149, 0.2);
+        --danger: #f28b82;
+        --danger-bg: rgba(242, 139, 130, 0.14);
+        --shadow-1:
+          0 1px 2px rgba(8, 8, 16, 0.42), 0 1px 3px 1px rgba(8, 8, 16, 0.24);
+        --shadow-2:
+          0 2px 6px 2px rgba(8, 8, 16, 0.38), 0 1px 2px rgba(8, 8, 16, 0.28);
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family:
+          "Roboto",
+          system-ui,
+          -apple-system,
+          Segoe UI,
+          sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.45;
+        padding: 20px 14px 64px;
+      }
+
+      .container {
+        max-width: 1080px;
+        margin: 0 auto;
+      }
+
+      .topbar {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 16px 18px;
+        box-shadow: var(--shadow-1);
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 14px;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .brand img {
+        width: 40px;
+        height: 40px;
+        border-radius: 10px;
+        flex-shrink: 0;
+      }
+
+      h1 {
+        font-size: 1.3rem;
+        font-weight: 500;
+        letter-spacing: 0.01em;
+      }
+
+      .subtitle {
+        color: var(--muted);
+        font-size: 0.86rem;
+        margin-top: 2px;
+      }
+
+      .header-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      button {
+        font-family: inherit;
+        background: var(--surface-high);
+        color: var(--text);
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        padding: 8px 14px;
+        font-size: 0.84rem;
+        font-weight: 500;
+        cursor: pointer;
+        transition:
+          background-color 0.16s ease,
+          border-color 0.16s ease,
+          transform 0.08s ease;
+      }
+
+      button:hover {
+        background: var(--surface-highest);
+        border-color: var(--border-strong);
+      }
+
+      button:active {
+        transform: scale(0.98);
+      }
+
+      button.active {
+        background: var(--primary-container);
+        border-color: rgba(138, 180, 248, 0.45);
+        color: var(--on-primary-container);
+      }
+
+      .btn-tonal {
+        background: rgba(138, 180, 248, 0.1);
+        border-color: rgba(138, 180, 248, 0.28);
+        color: var(--primary);
+      }
+
+      .btn-install {
+        background: var(--mutual-bg);
+        border-color: rgba(129, 201, 149, 0.45);
+        color: var(--mutual);
+      }
+
+      .btn-danger {
+        background: transparent;
+        border-color: rgba(242, 139, 130, 0.35);
+        color: var(--danger);
+      }
+
+      .btn-danger:hover {
+        background: var(--danger-bg);
+      }
+
+      .upload-panel {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 16px 18px;
+        box-shadow: var(--shadow-1);
+        margin-bottom: 14px;
+      }
+
+      .hidden {
+        display: none !important;
+      }
+
+      .upload-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+        gap: 12px;
+      }
+
+      .upload-card {
+        background: var(--surface-high);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 14px;
+      }
+
+      .upload-card label {
+        display: block;
+        font-weight: 500;
+        font-size: 0.9rem;
+        margin-bottom: 8px;
+      }
+
+      .upload-card input[type="file"] {
+        width: 100%;
+        font-size: 0.8rem;
+        color: var(--muted);
+      }
+
+      .format-note {
+        color: var(--muted);
+        font-size: 0.82rem;
+        margin-top: 12px;
+      }
+
+      .status-pill {
+        display: inline-block;
+        margin-top: 10px;
+        font-size: 0.75rem;
+        font-weight: 500;
+        padding: 3px 10px;
+        border-radius: 999px;
+        background: var(--surface-highest);
+        color: var(--muted);
+      }
+
+      .status-pill.loaded {
+        color: var(--mutual);
+        background: var(--mutual-bg);
+      }
+
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        margin-bottom: 14px;
+      }
+
+      @media (min-width: 720px) {
+        .stats {
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
+      }
+
+      .stat-box {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 14px 16px;
+        box-shadow: var(--shadow-1);
+      }
+
+      .stat-box .num {
+        font-size: 1.4rem;
+        font-weight: 600;
+      }
+
+      .stat-box .lbl {
+        font-size: 0.8rem;
+        color: var(--muted);
+        margin-top: 2px;
+      }
+
+      .toolbar {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 14px 16px;
+        box-shadow: var(--shadow-1);
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        margin-bottom: 14px;
+      }
+
+      @media (min-width: 820px) {
+        .toolbar {
+          flex-direction: row;
+          align-items: center;
+          justify-content: space-between;
+        }
+      }
+
+      .tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .controls-right {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: center;
+      }
+
+      input[type="search"],
+      select {
+        font-family: inherit;
+        background: var(--surface-high);
+        color: var(--text);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 8px 12px;
+        font-size: 0.85rem;
+        outline: none;
+        transition:
+          border-color 0.15s ease,
+          background-color 0.15s ease;
+      }
+
+      input[type="search"] {
+        flex: 1 1 190px;
+      }
+
+      input[type="search"]:focus,
+      select:focus {
+        border-color: var(--primary);
+        background: var(--surface-highest);
+      }
+
+      .list-header {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 8px;
+        font-size: 0.82rem;
+        color: var(--muted);
+        margin-bottom: 8px;
+        padding: 0 4px;
+      }
+
+      .list {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 12px 16px;
+        box-shadow: var(--shadow-1);
+        transition:
+          border-color 0.15s ease,
+          box-shadow 0.15s ease;
+      }
+
+      .row:hover {
+        border-color: var(--border-strong);
+        box-shadow: var(--shadow-2);
+      }
+
+      .user-info {
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+      }
+
+      .handle-line {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .handle-line a {
+        color: var(--text);
+        font-weight: 500;
+        text-decoration: none;
+      }
+
+      .handle-line a:hover {
+        color: var(--primary);
+        text-decoration: underline;
+      }
+
+      .badge {
+        font-size: 0.72rem;
+        padding: 2px 9px;
+        border-radius: 999px;
+        font-weight: 500;
+      }
+
+      .b-only-them {
+        background: var(--only-them-bg);
+        color: var(--only-them);
+      }
+      .b-only-me {
+        background: var(--only-me-bg);
+        color: var(--only-me);
+      }
+      .b-mutual {
+        background: var(--mutual-bg);
+        color: var(--mutual);
+      }
+      .b-cf {
+        background: var(--cf-bg);
+        color: var(--cf);
+      }
+
+      .meta {
+        font-size: 0.78rem;
+        color: var(--muted);
+      }
+
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+
+      .btn-done.marked {
+        background: var(--mutual-bg);
+        border-color: rgba(129, 201, 149, 0.5);
+        color: var(--mutual);
+      }
+
+      .empty {
+        text-align: center;
+        color: var(--muted);
+        padding: 36px 16px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        box-shadow: var(--shadow-1);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <header class="topbar">
+        <div class="brand">
+          <img src="./icon.svg" alt="Ícone do Gestor de Seguidores" />
+          <div>
+            <h1>Seguidores</h1>
+            <p class="subtitle">
+              Veja quem te segue, quem você segue e marque o que já conferiu
+            </p>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button id="btnInstallApp" class="btn-install hidden" type="button">
+            Instalar app
+          </button>
+          <button id="btnToggleUpload" class="btn-tonal" type="button">
+            Ocultar arquivos
+          </button>
+          <button id="btnToggleStats" class="btn-tonal" type="button">
+            Ocultar resumo
+          </button>
+          <button id="btnClearMarks" type="button">Limpar marcações</button>
+          <button id="btnClearData" class="btn-danger" type="button">
+            Limpar dados locais
+          </button>
+        </div>
+      </header>
+
+      <section class="upload-panel" id="uploadPanel">
+        <div class="upload-grid">
+          <div class="upload-card">
+            <label for="fileFollowing">1. Seguindo</label>
+            <input
+              id="fileFollowing"
+              type="file"
+              accept=".html,.htm,.json"
+              multiple
+            />
+            <span id="statusFollowing" class="status-pill">Não carregado</span>
+          </div>
+
+          <div class="upload-card">
+            <label for="fileFollowers">2. Seguidores</label>
+            <input
+              id="fileFollowers"
+              type="file"
+              accept=".html,.htm,.json"
+              multiple
+            />
+            <span id="statusFollowers" class="status-pill">Não carregado</span>
+          </div>
+
+          <div class="upload-card">
+            <label for="fileCloseFriends">3. Amigos Próximos (opcional)</label>
+            <input
+              id="fileCloseFriends"
+              type="file"
+              accept=".html,.htm,.json"
+              multiple
+            />
+            <span id="statusCloseFriends" class="status-pill"
+              >Não carregado</span
+            >
+          </div>
+        </div>
+
+        <p class="format-note">
+          Aceita arquivos nos formatos <strong>HTML</strong> e
+          <strong>JSON</strong> exportados do Instagram (você pode selecionar
+          mais de um arquivo por caixa, se houver).
+        </p>
+      </section>
+
+      <section class="stats" id="statsSection"></section>
+
+      <section class="toolbar">
+        <div class="tabs" id="tabs">
+          <button data-tab="only_them" class="active" type="button">
+            Só te seguem
+          </button>
+          <button data-tab="only_me" type="button">Só você segue</button>
+          <button data-tab="mutual" type="button">Mútuos</button>
+          <button data-tab="all" type="button">Todos</button>
+        </div>
+
+        <div class="controls-right">
+          <input
+            id="searchInput"
+            type="search"
+            placeholder="Buscar @usuário ou nome..."
+          />
+          <select id="actionFilter">
+            <option value="all">Todas as marcações</option>
+            <option value="unmarked">Sem marcação</option>
+            <option value="done">OK</option>
+          </select>
+        </div>
+      </section>
+
+      <div class="list-header" id="listHeader"></div>
+      <main class="list" id="listContainer"></main>
+    </div>
+
+    <script>
+      const STORAGE_KEY = "ig_follow_manager_v1";
+
+      const state = {
+        following: [],
+        followers: [],
+        closeFriends: [],
+        decisions: {}, // { [username]: 'done' }
+        activeTab: "only_them",
+        search: "",
+        actionFilter: "all",
+        uploadVisible: true,
+        statsVisible: true,
+      };
+
+      function saveToStorage() {
+        localStorage.setItem(
+          STORAGE_KEY,
+          JSON.stringify({
+            following: state.following,
+            followers: state.followers,
+            closeFriends: state.closeFriends,
+            decisions: state.decisions,
+          }),
+        );
+      }
+
+      function loadFromStorage() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return;
+          const parsed = JSON.parse(raw);
+          state.following = parsed.following || [];
+          state.followers = parsed.followers || [];
+          state.closeFriends = parsed.closeFriends || [];
+          state.decisions = parsed.decisions || {};
+
+          const hasLoadedLists =
+            state.following.length > 0 ||
+            state.followers.length > 0 ||
+            state.closeFriends.length > 0;
+          if (hasLoadedLists) {
+            state.uploadVisible = false;
+          }
+        } catch (e) {
+          console.warn("Falha ao ler localStorage:", e);
+        }
+      }
+
+      function syncSectionVisibility() {
+        const uploadPanel = document.getElementById("uploadPanel");
+        const btnUpload = document.getElementById("btnToggleUpload");
+        uploadPanel.classList.toggle("hidden", !state.uploadVisible);
+        btnUpload.textContent = state.uploadVisible
+          ? "Ocultar arquivos"
+          : "Exibir arquivos";
+
+        const statsSection = document.getElementById("statsSection");
+        const btnStats = document.getElementById("btnToggleStats");
+        statsSection.classList.toggle("hidden", !state.statsVisible);
+        btnStats.textContent = state.statsVisible
+          ? "Ocultar resumo"
+          : "Exibir resumo";
+      }
+
+      function cleanHandle(str) {
+        if (!str) return "";
+        return str
+          .trim()
+          .replace(/^@+/, "")
+          .replace(/^https?:\/\/(www\.)?instagram\.com\/_u\//i, "")
+          .replace(/^https?:\/\/(www\.)?instagram\.com\//i, "")
+          .split("/")[0]
+          .split("?")[0]
+          .toLowerCase();
+      }
+
+      function parseInstagramHtml(htmlText) {
+        const doc = new DOMParser().parseFromString(htmlText, "text/html");
+        const itemsMap = new Map();
+
+        doc.querySelectorAll("a[href]").forEach((a) => {
+          const href = a.getAttribute("href") || "";
+          if (!href.includes("instagram.com")) return;
+          const handle = cleanHandle(href) || cleanHandle(a.textContent);
+          if (!handle) return;
+
+          const container =
+            a.closest("main > div") || a.parentElement?.parentElement;
+          const divs = container
+            ? Array.from(container.querySelectorAll("div"))
+            : [];
+          const dateText =
+            divs
+              .map((d) => d.textContent.trim())
+              .find(
+                (txt) =>
+                  /\b(jan|fev|mar|abr|mai|jun|jul|ago|set|out|nov|dez)\b/i.test(
+                    txt,
+                  ) && txt.length < 60,
+              ) || "";
+
+          if (!itemsMap.has(handle)) {
+            itemsMap.set(handle, { handle, name: "", date: dateText });
+          }
+        });
+
+        doc.querySelectorAll("table").forEach((table) => {
+          let handle = "";
+          let name = "";
+          table.querySelectorAll("tr").forEach((tr) => {
+            const cells = tr.querySelectorAll("td");
+            if (cells.length >= 2) {
+              const label = cells[0].textContent.trim().toLowerCase();
+              const val = cells[1].textContent.trim();
+              if (label.includes("usuário") || label.includes("username")) {
+                handle = cleanHandle(val);
+              } else if (label === "nome" || label === "name") {
+                name = val;
+              }
+            }
+          });
+          if (handle) {
+            const wrapper = table.closest("main > div");
+            const dateEl = wrapper
+              ? wrapper.querySelector("div:last-child")
+              : null;
+            const date =
+              dateEl && dateEl !== table.parentElement
+                ? dateEl.textContent.trim()
+                : "";
+            itemsMap.set(handle, { handle, name, date });
+          }
+        });
+
+        return Array.from(itemsMap.values());
+      }
+
+      function parseInstagramJson(jsonText) {
+        const data = JSON.parse(jsonText);
+        const result = [];
+
+        function walk(node) {
+          if (!node) return;
+          if (Array.isArray(node)) {
+            node.forEach(walk);
+            return;
+          }
+          if (typeof node === "object") {
+            if (Array.isArray(node.string_list_data)) {
+              node.string_list_data.forEach((entry) => {
+                const handle = cleanHandle(
+                  entry.href || entry.value || node.title,
+                );
+                if (handle) {
+                  const date = entry.timestamp
+                    ? new Date(entry.timestamp * 1000).toLocaleDateString(
+                        "pt-BR",
+                      )
+                    : "";
+                  result.push({ handle, name: node.title || "", date });
+                }
+              });
+            }
+            Object.values(node).forEach(walk);
+          }
+        }
+
+        walk(data);
+        const map = new Map();
+        result.forEach((item) => {
+          if (!map.has(item.handle)) map.set(item.handle, item);
+        });
+        return Array.from(map.values());
+      }
+
+      async function readFiles(fileList) {
+        const merged = new Map();
+        for (const file of Array.from(fileList)) {
+          const text = await file.text();
+          const parsed = file.name.toLowerCase().endsWith(".json")
+            ? parseInstagramJson(text)
+            : parseInstagramHtml(text);
+
+          parsed.forEach((item) => {
+            const prev = merged.get(item.handle);
+            merged.set(item.handle, {
+              handle: item.handle,
+              name: item.name || prev?.name || "",
+              date: item.date || prev?.date || "",
+            });
+          });
+        }
+        return Array.from(merged.values());
+      }
+
+      function buildCombinedProfiles() {
+        const followingMap = new Map(state.following.map((x) => [x.handle, x]));
+        const followersMap = new Map(state.followers.map((x) => [x.handle, x]));
+        const cfSet = new Set(state.closeFriends.map((x) => x.handle));
+
+        const allHandles = new Set([
+          ...followingMap.keys(),
+          ...followersMap.keys(),
+        ]);
+
+        const profiles = [];
+        allHandles.forEach((handle) => {
+          const isFollowing = followingMap.has(handle);
+          const isFollower = followersMap.has(handle);
+          const isCloseFriend = cfSet.has(handle);
+
+          let relation = "only_them";
+          if (isFollowing && isFollower) relation = "mutual";
+          else if (isFollowing && !isFollower) relation = "only_me";
+          else if (!isFollowing && isFollower) relation = "only_them";
+
+          const info =
+            followingMap.get(handle) || followersMap.get(handle) || {};
+          profiles.push({
+            handle,
+            name: info.name || "",
+            date:
+              followersMap.get(handle)?.date ||
+              followingMap.get(handle)?.date ||
+              "",
+            isFollowing,
+            isFollower,
+            isCloseFriend,
+            relation,
+            decision: state.decisions[handle] === "done" ? "done" : "",
+          });
+        });
+
+        profiles.sort((a, b) => {
+          const aDone = a.decision === "done" ? 1 : 0;
+          const bDone = b.decision === "done" ? 1 : 0;
+          if (aDone !== bDone) return aDone - bDone;
+          return a.handle.localeCompare(b.handle);
+        });
+
+        return profiles;
+      }
+
+      function updateStatusPills() {
+        const sFing = document.getElementById("statusFollowing");
+        const sFoll = document.getElementById("statusFollowers");
+        const sCf = document.getElementById("statusCloseFriends");
+
+        sFing.textContent = state.following.length
+          ? `${state.following.length} perfis carregados`
+          : "Não carregado";
+        sFing.className =
+          "status-pill" + (state.following.length ? " loaded" : "");
+
+        sFoll.textContent = state.followers.length
+          ? `${state.followers.length} perfis carregados`
+          : "Não carregado";
+        sFoll.className =
+          "status-pill" + (state.followers.length ? " loaded" : "");
+
+        sCf.textContent = state.closeFriends.length
+          ? `${state.closeFriends.length} perfis carregados`
+          : "Não carregado";
+        sCf.className =
+          "status-pill" + (state.closeFriends.length ? " loaded" : "");
+      }
+
+      function render(profiles) {
+        updateStatusPills();
+
+        const onlyThemCount = profiles.filter(
+          (p) => p.relation === "only_them",
+        ).length;
+        const onlyMeCount = profiles.filter(
+          (p) => p.relation === "only_me",
+        ).length;
+        const mutualCount = profiles.filter(
+          (p) => p.relation === "mutual",
+        ).length;
+        const markedCount = profiles.filter(
+          (p) => p.decision === "done",
+        ).length;
+
+        document.getElementById("statsSection").innerHTML = `
+        <div class="stat-box">
+          <div class="num" style="color: var(--only-them)">${onlyThemCount}</div>
+          <div class="lbl">Só te seguem</div>
+        </div>
+        <div class="stat-box">
+          <div class="num" style="color: var(--only-me)">${onlyMeCount}</div>
+          <div class="lbl">Só você segue</div>
+        </div>
+        <div class="stat-box">
+          <div class="num" style="color: var(--mutual)">${mutualCount}</div>
+          <div class="lbl">Mútuos</div>
+        </div>
+        <div class="stat-box">
+          <div class="num">${markedCount}</div>
+          <div class="lbl">Marcados como OK</div>
+        </div>
+      `;
+
+        syncSectionVisibility();
+
+        const term = state.search.trim().toLowerCase().replace(/^@+/, "");
+        const filtered = profiles.filter((p) => {
+          if (state.activeTab !== "all" && p.relation !== state.activeTab)
+            return false;
+          if (state.actionFilter === "unmarked" && p.decision === "done")
+            return false;
+          if (state.actionFilter === "done" && p.decision !== "done")
+            return false;
+          if (!term) return true;
+          return p.handle.includes(term) || p.name.toLowerCase().includes(term);
+        });
+
+        const listHeader = document.getElementById("listHeader");
+        const filteredDoneCount = filtered.filter(
+          (p) => p.decision === "done",
+        ).length;
+        listHeader.innerHTML = filtered.length
+          ? `<span>Exibindo ${filtered.length} ${filtered.length === 1 ? "perfil" : "perfis"}</span><span>${filteredDoneCount} marcado(s) como OK</span>`
+          : "";
+
+        const container = document.getElementById("listContainer");
+        if (!filtered.length) {
+          container.innerHTML = `
+          <div class="empty">
+            Nenhum perfil encontrado com os filtros atuais. Carregue seus arquivos HTML ou JSON acima para começar.
+          </div>
+        `;
+          return;
+        }
+
+        const badgeMap = {
+          only_them: '<span class="badge b-only-them">Só te segue</span>',
+          only_me: '<span class="badge b-only-me">Só você segue</span>',
+          mutual: '<span class="badge b-mutual">Mútuo</span>',
+        };
+
+        container.innerHTML = filtered
+          .map(
+            (p) => `
+        <div class="row">
+          <div class="user-info">
+            <div class="handle-line">
+              <a
+                href="https://www.instagram.com/${p.handle}/"
+                target="_blank"
+                rel="noopener noreferrer"
+                onclick="markDoneOnOpen('${p.handle}')"
+              >@${p.handle}</a>
+              ${p.name ? `<span class="meta">(${p.name})</span>` : ""}
+              ${badgeMap[p.relation] || ""}
+              ${p.isCloseFriend ? '<span class="badge b-cf">Amigos Próximos</span>' : ""}
+            </div>
+            ${p.date ? `<div class="meta">Registro: ${p.date}</div>` : ""}
+          </div>
+
+          <div class="actions">
+            <button
+              type="button"
+              class="btn-done ${p.decision === "done" ? "marked" : ""}"
+              onclick="toggleDone('${p.handle}')"
+            >OK</button>
+          </div>
+        </div>
+      `,
+          )
+          .join("");
+      }
+
+      window.toggleDone = function (handle) {
+        if (state.decisions[handle] === "done") {
+          delete state.decisions[handle];
+        } else {
+          state.decisions[handle] = "done";
+        }
+        saveToStorage();
+        render(buildCombinedProfiles());
+      };
+
+      window.markDoneOnOpen = function (handle) {
+        if (state.decisions[handle] !== "done") {
+          state.decisions[handle] = "done";
+          saveToStorage();
+          render(buildCombinedProfiles());
+        }
+      };
+
+      document
+        .getElementById("btnToggleUpload")
+        .addEventListener("click", () => {
+          state.uploadVisible = !state.uploadVisible;
+          syncSectionVisibility();
+        });
+
+      document
+        .getElementById("btnToggleStats")
+        .addEventListener("click", () => {
+          state.statsVisible = !state.statsVisible;
+          syncSectionVisibility();
+        });
+
+      document
+        .getElementById("fileFollowing")
+        .addEventListener("change", async (e) => {
+          state.following = await readFiles(e.target.files);
+          saveToStorage();
+          render(buildCombinedProfiles());
+        });
+
+      document
+        .getElementById("fileFollowers")
+        .addEventListener("change", async (e) => {
+          state.followers = await readFiles(e.target.files);
+          saveToStorage();
+          render(buildCombinedProfiles());
+        });
+
+      document
+        .getElementById("fileCloseFriends")
+        .addEventListener("change", async (e) => {
+          state.closeFriends = await readFiles(e.target.files);
+          saveToStorage();
+          render(buildCombinedProfiles());
+        });
+
+      document.querySelectorAll("#tabs button").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document
+            .querySelectorAll("#tabs button")
+            .forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          state.activeTab = btn.dataset.tab;
+          render(buildCombinedProfiles());
+        });
+      });
+
+      document.getElementById("searchInput").addEventListener("input", (e) => {
+        state.search = e.target.value;
+        render(buildCombinedProfiles());
+      });
+
+      document
+        .getElementById("actionFilter")
+        .addEventListener("change", (e) => {
+          state.actionFilter = e.target.value;
+          render(buildCombinedProfiles());
+        });
+
+      document.getElementById("btnClearMarks").addEventListener("click", () => {
+        if (!Object.keys(state.decisions).length) return;
+        if (
+          !confirm(
+            "Remover todas as marcações de OK? Os perfis carregados continuam salvos.",
+          )
+        )
+          return;
+        state.decisions = {};
+        saveToStorage();
+        render(buildCombinedProfiles());
+      });
+
+      document.getElementById("btnClearData").addEventListener("click", () => {
+        if (!confirm("Apagar os perfis salvos e as marcações locais?")) return;
+        localStorage.removeItem(STORAGE_KEY);
+        state.following = [];
+        state.followers = [];
+        state.closeFriends = [];
+        state.decisions = {};
+        state.uploadVisible = true;
+        state.statsVisible = true;
+        render([]);
+      });
+
+      // Registro do Service Worker e prompt de instalação no Android
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => {
+          navigator.serviceWorker.register("./sw.js").catch((err) => {
+            console.warn("Service Worker não registrado:", err);
+          });
+        });
+      }
+
+      let deferredInstallPrompt = null;
+      const btnInstallApp = document.getElementById("btnInstallApp");
+
+      window.addEventListener("beforeinstallprompt", (e) => {
+        e.preventDefault();
+        deferredInstallPrompt = e;
+        btnInstallApp.classList.remove("hidden");
+      });
+
+      btnInstallApp.addEventListener("click", async () => {
+        if (!deferredInstallPrompt) return;
+        deferredInstallPrompt.prompt();
+        await deferredInstallPrompt.userChoice;
+        deferredInstallPrompt = null;
+        btnInstallApp.classList.add("hidden");
+      });
+
+      window.addEventListener("appinstalled", () => {
+        btnInstallApp.classList.add("hidden");
+      });
+
+      loadFromStorage();
+      render(buildCombinedProfiles());
+    </script>
+  </body>
+</html>
