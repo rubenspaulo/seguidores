@@ -4,7 +4,7 @@
   "description": "Compare quem te segue, quem você segue e marque o que já conferiu.",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#0d0e14",
+  "background_color": "#000000",
   "theme_color": "#0d0e14",
   "orientation": "portrait",
   "icons": [
