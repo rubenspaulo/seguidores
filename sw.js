@@ -1,9 +1,11 @@
-const CACHE_NAME = 'ig-follow-manager-v1';
+const CACHE_NAME = 'ig-follow-manager-v2';
 const ASSETS = [
   './',
   './index.html',
   './manifest.json',
-  './icon.svg'
+  './icon.jpg',
+  './css/styles.css',
+  './js/app.js'
 ];
 
 self.addEventListener('install', (event) => {
