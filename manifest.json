@@ -1,7 +1,7 @@
 {
   "name": "Seguidores",
   "short_name": "Seguidores",
-  "description": "Compare quem te segue, quem você segue e marque o que já conferiu.",
+  "description": "Veja quem (não) te segue de volta e marque o que já conferiu.",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#000000",
