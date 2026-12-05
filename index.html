@@ -167,14 +167,14 @@
       </header>
 
       <section id="importCtaBanner" class="import-cta-banner">
-        <div class="import-cta-copy">
+          <div class="import-cta-copy">
           <h2 class="import-cta-title">Comece importando suas listas</h2>
           <p class="import-cta-text">
             Carregue os arquivos exportados do Instagram para cruzar seguidores
             e quem você segue.
           </p>
         </div>
-        <button
+                <button
           id="btnOpenImportCta"
           class="btn-primary-action import-cta-btn"
           type="button"
@@ -183,22 +183,7 @@
         >
           Importar arquivos
         </button>
-      </section>
-
-      <section class="upload-panel hidden" id="uploadPanel">
-        <div class="panel-header">
-          <h2 class="panel-title">Arquivos do Instagram</h2>
-          <button
-            id="btnCloseUpload"
-            class="btn-tonal btn-sm"
-            type="button"
-            aria-label="Fechar seção de importação"
-          >
-            Fechar
-          </button>
-        </div>
-
-        <div class="guide-accordion">
+                          <div class="guide-accordion">
           <button
             id="btnToggleGuide"
             class="guide-trigger"
@@ -234,9 +219,13 @@
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  <span>Abra a Central de Contas</span>
+                  <span>Acesse a Central de Contas</span>
                   <svg aria-hidden="true"><use href="#svgrepo-510970" /></svg>
                 </a>
+                <span class="guide-hint"
+                  ><strong>Se não abrir direto no navegador, copie o link e
+                  abra em uma nova guia</strong>.</span
+                >
               </li>
               <li>
                 Toque em <strong>Criar exportação</strong>, selecione seu perfil
@@ -263,6 +252,21 @@
               </li>
             </ol>
           </div>
+        </div>
+
+      </section>
+
+      <section class="upload-panel hidden" id="uploadPanel">
+        <div class="panel-header">
+          <h2 class="panel-title">Arquivos do Instagram</h2>
+          <button
+            id="btnCloseUpload"
+            class="btn-tonal btn-sm"
+            type="button"
+            aria-label="Fechar seção de importação"
+          >
+            Fechar
+          </button>
         </div>
 
         <div class="upload-grid">

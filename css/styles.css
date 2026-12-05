@@ -310,12 +310,8 @@ button:active {
   gap: 14px;
 }
 
-@media (min-width: 680px) {
-  .import-cta-banner {
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
-  }
+.import-cta-banner .guide-accordion {
+  width: 100%;
 }
 
 .import-cta-copy {
@@ -455,6 +451,13 @@ button:active {
   width: 15px;
   height: 15px;
   flex-shrink: 0;
+}
+
+.guide-hint {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.78rem;
+  color: var(--muted);
 }
 
 .upload-grid {
