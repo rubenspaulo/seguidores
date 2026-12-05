@@ -5,13 +5,21 @@ const state = {
   followers: [],
   closeFriends: [],
   decisions: {}, // { [username]: 'done' }
-  activeTab: "only_them",
+  activeTab: "only_me",
   search: "",
   actionFilter: "all",
-  guideVisible: true,
+  guideVisible: false,
   uploadVisible: true,
-  statsVisible: true,
+  menuOpen: false,
 };
+
+function hasStoredProfiles() {
+  return (
+    state.following.length > 0 ||
+    state.followers.length > 0 ||
+    state.closeFriends.length > 0
+  );
+}
 
 function saveToStorage() {
   localStorage.setItem(
@@ -41,40 +49,61 @@ function loadFromStorage() {
     );
     state.decisions = parsed.decisions || {};
 
-    const hasLoadedLists =
-      state.following.length > 0 ||
-      state.followers.length > 0 ||
-      state.closeFriends.length > 0;
-    if (hasLoadedLists) {
-      state.guideVisible = false;
+    if (hasStoredProfiles()) {
       state.uploadVisible = false;
+      state.guideVisible = false;
+      state.activeTab = "only_me";
     }
   } catch (e) {
     console.warn("Falha ao ler localStorage:", e);
   }
 }
 
-function syncSectionVisibility() {
-  const guidePanel = document.getElementById("guidePanel");
-  const btnGuide = document.getElementById("btnToggleGuide");
-  guidePanel.classList.toggle("hidden", !state.guideVisible);
-  btnGuide.textContent = state.guideVisible
-    ? "Ocultar instruções"
-    : "Exibir instruções";
+function syncTabsScrollHint() {
+  const wrap = document.getElementById("tabsWrap");
+  const tabs = document.getElementById("tabs");
+  if (!wrap || !tabs) return;
+  const hasOverflowRight =
+    tabs.scrollWidth - tabs.clientWidth - tabs.scrollLeft > 4;
+  wrap.classList.toggle("has-more-right", hasOverflowRight);
+}
 
+function syncUiState() {
+  const hasData = hasStoredProfiles();
+
+  // CTA na página apenas antes da primeira importação
+  const importCtaBanner = document.getElementById("importCtaBanner");
+  importCtaBanner.classList.toggle("hidden", hasData);
+
+  const btnOpenImportCta = document.getElementById("btnOpenImportCta");
+  btnOpenImportCta.setAttribute("aria-expanded", String(state.uploadVisible));
+
+  // "Atualizar arquivos" no menu de três pontos apenas após importação
+  const btnMenuUpdateFiles = document.getElementById("btnMenuUpdateFiles");
+  btnMenuUpdateFiles.classList.toggle("hidden", !hasData);
+
+  // Visibilidade da seção de importação
   const uploadPanel = document.getElementById("uploadPanel");
-  const btnUpload = document.getElementById("btnToggleUpload");
   uploadPanel.classList.toggle("hidden", !state.uploadVisible);
-  btnUpload.textContent = state.uploadVisible
-    ? "Ocultar arquivos"
-    : "Exibir arquivos";
 
-  const statsSection = document.getElementById("statsSection");
-  const btnStats = document.getElementById("btnToggleStats");
-  statsSection.classList.toggle("hidden", !state.statsVisible);
-  btnStats.textContent = state.statsVisible
-    ? "Ocultar resumo"
-    : "Exibir resumo";
+  // Acordeão de instruções dentro da seção de importação
+  const guideContent = document.getElementById("guideContent");
+  const btnGuide = document.getElementById("btnToggleGuide");
+  guideContent.classList.toggle("hidden", !state.guideVisible);
+  btnGuide.setAttribute("aria-expanded", String(state.guideVisible));
+
+  // Menu de três pontos
+  const dropdown = document.getElementById("moreDropdown");
+  const btnMore = document.getElementById("btnMoreOptions");
+  dropdown.classList.toggle("hidden", !state.menuOpen);
+  btnMore.setAttribute("aria-expanded", String(state.menuOpen));
+
+  // Abas ativas
+  document.querySelectorAll("#tabs button").forEach((btn) => {
+    btn.classList.toggle("active", btn.dataset.tab === state.activeTab);
+  });
+
+  syncTabsScrollHint();
 }
 
 function isDeletedHandle(handle) {
@@ -264,12 +293,9 @@ function updateStatusPills() {
 }
 
 function handleFilesLoaded() {
-  const hasLoadedLists =
-    state.following.length > 0 ||
-    state.followers.length > 0 ||
-    state.closeFriends.length > 0;
-  if (hasLoadedLists) {
+  if (hasStoredProfiles()) {
     state.guideVisible = false;
+    state.activeTab = "only_me";
   }
   saveToStorage();
   render(buildCombinedProfiles());
@@ -278,33 +304,33 @@ function handleFilesLoaded() {
 function render(profiles) {
   updateStatusPills();
 
+  const onlyMeCount = profiles.filter((p) => p.relation === "only_me").length;
   const onlyThemCount = profiles.filter(
     (p) => p.relation === "only_them",
   ).length;
-  const onlyMeCount = profiles.filter((p) => p.relation === "only_me").length;
   const mutualCount = profiles.filter((p) => p.relation === "mutual").length;
   const markedCount = profiles.filter((p) => p.decision === "done").length;
 
   document.getElementById("statsSection").innerHTML = `
-        <div class="stat-box">
-          <div class="num" style="color: var(--only-them)">${onlyThemCount}</div>
-          <div class="lbl">Só te seguem</div>
-        </div>
-        <div class="stat-box">
-          <div class="num" style="color: var(--only-me)">${onlyMeCount}</div>
-          <div class="lbl">Só você segue</div>
-        </div>
-        <div class="stat-box">
-          <div class="num" style="color: var(--mutual)">${mutualCount}</div>
-          <div class="lbl">Mútuos</div>
-        </div>
-        <div class="stat-box">
-          <div class="num">${markedCount}</div>
-          <div class="lbl">OK</div>
-        </div>
-      `;
+    <div class="stat-box">
+      <div class="num is-no-follow-back">${onlyMeCount}</div>
+      <div class="lbl">Não te seguem</div>
+    </div>
+    <div class="stat-box">
+      <div class="num is-only-them">${onlyThemCount}</div>
+      <div class="lbl">Só te seguem</div>
+    </div>
+    <div class="stat-box">
+      <div class="num is-mutual">${mutualCount}</div>
+      <div class="lbl">Mútuos</div>
+    </div>
+    <div class="stat-box">
+      <div class="num is-reviewed">${markedCount}</div>
+      <div class="lbl">Revisados</div>
+    </div>
+  `;
 
-  syncSectionVisibility();
+  syncUiState();
 
   const term = state.search.trim().toLowerCase().replace(/^@+/, "");
   const filtered = profiles.filter((p) => {
@@ -322,52 +348,56 @@ function render(profiles) {
     (p) => p.decision === "done",
   ).length;
   listHeader.innerHTML = filtered.length
-    ? `<span>Exibindo ${filtered.length} ${filtered.length === 1 ? "perfil" : "perfis"}</span><span>${filteredDoneCount} OK</span>`
+    ? `<span>Exibindo ${filtered.length} ${filtered.length === 1 ? "perfil" : "perfis"}</span><span>${filteredDoneCount} ${filteredDoneCount === 1 ? "revisado" : "revisados"}</span>`
     : "";
 
   const container = document.getElementById("listContainer");
   if (!filtered.length) {
     container.innerHTML = `
-          <div class="empty">
-            Nenhum perfil encontrado com os filtros atuais. Carregue seus arquivos HTML ou JSON acima para começar.
-          </div>
-        `;
+      <div class="empty">
+        ${
+          hasStoredProfiles()
+            ? "Nenhum perfil encontrado com os filtros atuais."
+            : "Nenhum perfil carregado ainda. Importe seus arquivos HTML ou JSON do Instagram acima para começar."
+        }
+      </div>
+    `;
     return;
   }
 
   const badgeMap = {
+    only_me: '<span class="badge b-only-me">Não te segue</span>',
     only_them: '<span class="badge b-only-them">Só te segue</span>',
-    only_me: '<span class="badge b-only-me">Só você segue</span>',
     mutual: '<span class="badge b-mutual">Mútuo</span>',
   };
 
   container.innerHTML = filtered
     .map(
       (p) => `
-        <div class="row ${p.decision === "done" ? "is-done" : ""}">
-          <div class="user-info">
-            <div class="handle-line">
-              <a
-                href="https://www.instagram.com/${p.handle}/"
-                target="_blank"
-                rel="noopener noreferrer"
-                onclick="markDoneOnOpen('${p.handle}')"
-              >@${p.handle}</a>
-              ${p.name ? `<span class="meta">${p.name}</span>` : ""}
-              ${badgeMap[p.relation] || ""}
-              ${p.isCloseFriend ? '<span class="badge b-cf">Amigos Próximos</span>' : ""}
-            </div>
-          </div>
-
-          <div class="actions">
-            <button
-              type="button"
-              class="btn-done ${p.decision === "done" ? "marked" : ""}"
-              onclick="toggleDone('${p.handle}')"
-            >${p.decision === "done" ? "✓ OK" : "OK"}</button>
+      <div class="row ${p.decision === "done" ? "is-done" : ""}">
+        <div class="user-info">
+          <div class="handle-line">
+            <a
+              href="https://www.instagram.com/${p.handle}/"
+              target="_blank"
+              rel="noopener noreferrer"
+              onclick="markDoneOnOpen('${p.handle}')"
+            >@${p.handle}</a>
+            ${p.name ? `<span class="meta">${p.name}</span>` : ""}
+            ${badgeMap[p.relation] || ""}
+            ${p.isCloseFriend ? '<span class="badge b-cf">Amigos Próximos</span>' : ""}
           </div>
         </div>
-      `,
+
+        <div class="actions">
+          <button
+            type="button"
+            class="btn-done ${p.decision === "done" ? "marked" : ""}"
+            onclick="toggleDone('${p.handle}')"
+          >${p.decision === "done" ? "✓ OK" : "OK"}</button>
+        </div>
+      </div>
+    `,
     )
     .join("");
 }
@@ -390,21 +420,51 @@ window.markDoneOnOpen = function (handle) {
   }
 };
 
+// Botão de destaque na página antes da primeira importação
+document.getElementById("btnOpenImportCta").addEventListener("click", () => {
+  state.uploadVisible = true;
+  syncUiState();
+  document
+    .getElementById("uploadPanel")
+    .scrollIntoView({ behavior: "smooth", block: "nearest" });
+});
+
+// Botão Fechar dentro da seção de importação
+document.getElementById("btnCloseUpload").addEventListener("click", () => {
+  state.uploadVisible = false;
+  syncUiState();
+});
+
+// Acordeão "Como importar meus arquivos?"
 document.getElementById("btnToggleGuide").addEventListener("click", () => {
   state.guideVisible = !state.guideVisible;
-  syncSectionVisibility();
+  syncUiState();
 });
 
-document.getElementById("btnToggleUpload").addEventListener("click", () => {
-  state.uploadVisible = !state.uploadVisible;
-  syncSectionVisibility();
+// Menu de três pontos
+document.getElementById("btnMoreOptions").addEventListener("click", (e) => {
+  e.stopPropagation();
+  state.menuOpen = !state.menuOpen;
+  syncUiState();
 });
 
-document.getElementById("btnToggleStats").addEventListener("click", () => {
-  state.statsVisible = !state.statsVisible;
-  syncSectionVisibility();
+document.addEventListener("click", (e) => {
+  if (!state.menuOpen) return;
+  const wrap = document.getElementById("moreMenuWrap");
+  if (wrap && !wrap.contains(e.target)) {
+    state.menuOpen = false;
+    syncUiState();
+  }
 });
 
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && state.menuOpen) {
+    state.menuOpen = false;
+    syncUiState();
+  }
+});
+
+// Inputs de arquivo
 document
   .getElementById("fileFollowing")
   .addEventListener("change", async (e) => {
@@ -426,16 +486,18 @@ document
     handleFilesLoaded();
   });
 
+// Abas, rolagem horizontal e filtros
 document.querySelectorAll("#tabs button").forEach((btn) => {
   btn.addEventListener("click", () => {
-    document
-      .querySelectorAll("#tabs button")
-      .forEach((b) => b.classList.remove("active"));
-    btn.classList.add("active");
     state.activeTab = btn.dataset.tab;
     render(buildCombinedProfiles());
   });
 });
+
+document
+  .getElementById("tabs")
+  .addEventListener("scroll", syncTabsScrollHint, { passive: true });
+window.addEventListener("resize", syncTabsScrollHint);
 
 document.getElementById("searchInput").addEventListener("input", (e) => {
   state.search = e.target.value;
@@ -447,7 +509,20 @@ document.getElementById("actionFilter").addEventListener("change", (e) => {
   render(buildCombinedProfiles());
 });
 
+// Ações do menu Mais opções
+document.getElementById("btnMenuUpdateFiles").addEventListener("click", () => {
+  state.menuOpen = false;
+  state.uploadVisible = true;
+  syncUiState();
+  document
+    .getElementById("uploadPanel")
+    .scrollIntoView({ behavior: "smooth", block: "nearest" });
+});
+
 document.getElementById("btnClearMarks").addEventListener("click", () => {
+  state.menuOpen = false;
+  syncUiState();
+
   if (!Object.keys(state.decisions).length) return;
   if (
     !confirm(
@@ -461,18 +536,22 @@ document.getElementById("btnClearMarks").addEventListener("click", () => {
 });
 
 document.getElementById("btnClearData").addEventListener("click", () => {
+  state.menuOpen = false;
+  syncUiState();
+
   if (!confirm("Apagar os perfis salvos e as marcações locais?")) return;
   localStorage.removeItem(STORAGE_KEY);
   state.following = [];
   state.followers = [];
   state.closeFriends = [];
   state.decisions = {};
-  state.guideVisible = true;
+  state.activeTab = "only_me";
+  state.guideVisible = false;
   state.uploadVisible = true;
-  state.statsVisible = true;
   render([]);
 });
 
+// Service Worker & PWA Install FAB
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
     navigator.serviceWorker.register("./sw.js").catch((err) => {
@@ -482,20 +561,22 @@ if ("serviceWorker" in navigator) {
 }
 
 let deferredInstallPrompt = null;
+const installFabWrap = document.getElementById("installFabWrap");
 const btnInstallApp = document.getElementById("btnInstallApp");
+const btnDismissInstall = document.getElementById("btnDismissInstall");
 const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
 const isStandalone =
   window.matchMedia("(display-mode: standalone)").matches ||
   window.navigator.standalone === true;
 
 if (isIos && !isStandalone) {
-  btnInstallApp.classList.remove("hidden");
+  installFabWrap.classList.remove("hidden");
 }
 
 window.addEventListener("beforeinstallprompt", (e) => {
   e.preventDefault();
   deferredInstallPrompt = e;
-  btnInstallApp.classList.remove("hidden");
+  installFabWrap.classList.remove("hidden");
 });
 
 btnInstallApp.addEventListener("click", async () => {
@@ -503,7 +584,7 @@ btnInstallApp.addEventListener("click", async () => {
     deferredInstallPrompt.prompt();
     await deferredInstallPrompt.userChoice;
     deferredInstallPrompt = null;
-    btnInstallApp.classList.add("hidden");
+    installFabWrap.classList.add("hidden");
     return;
   }
   if (isIos && !isStandalone) {
@@ -513,8 +594,12 @@ btnInstallApp.addEventListener("click", async () => {
   }
 });
 
+btnDismissInstall.addEventListener("click", () => {
+  installFabWrap.classList.add("hidden");
+});
+
 window.addEventListener("appinstalled", () => {
-  btnInstallApp.classList.add("hidden");
+  installFabWrap.classList.add("hidden");
 });
 
 loadFromStorage();

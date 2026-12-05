@@ -3,7 +3,16 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#0d0e14" />
+    <meta
+      name="theme-color"
+      media="(prefers-color-scheme: dark)"
+      content="#0d0e14"
+    />
+    <meta
+      name="theme-color"
+      media="(prefers-color-scheme: light)"
+      content="#f6f7fb"
+    />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta
       name="apple-mobile-web-app-status-bar-style"
@@ -38,94 +47,183 @@
       ></iframe>
     </noscript>
 
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      style="display: none"
+      aria-hidden="true"
+    >
+      <symbol id="svgrepo-510970" viewBox="0 0 24 24" fill="none">
+        <path
+          d="M10.0002 5H8.2002C7.08009 5 6.51962 5 6.0918 5.21799C5.71547 5.40973 5.40973 5.71547 5.21799 6.0918C5 6.51962 5 7.08009 5 8.2002V15.8002C5 16.9203 5 17.4801 5.21799 17.9079C5.40973 18.2842 5.71547 18.5905 6.0918 18.7822C6.5192 19 7.07899 19 8.19691 19H15.8031C16.921 19 17.48 19 17.9074 18.7822C18.2837 18.5905 18.5905 18.2839 18.7822 17.9076C19 17.4802 19 16.921 19 15.8031V14M20 9V4M20 4H15M20 4L13 11"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </symbol>
+    </svg>
+
     <div class="container">
       <header class="topbar">
         <div class="brand">
           <img src="./icon.jpg" alt="Ícone do Seguidores" />
-          <div>
-            <h1>Seguidores</h1>
-            <p class="subtitle">
-              Veja quem (não) te segue de volta e marque o que já conferiu
-            </p>
-          </div>
+          <h1>Seguidores</h1>
         </div>
+
         <div class="header-actions">
-          <button id="btnInstallApp" class="btn-install hidden" type="button">
-            Instalar app
-          </button>
-          <button id="btnToggleGuide" class="btn-tonal" type="button">
-            Ocultar instruções
-          </button>
-          <button id="btnToggleUpload" class="btn-tonal" type="button">
-            Ocultar arquivos
-          </button>
-          <button id="btnToggleStats" class="btn-tonal" type="button">
-            Ocultar resumo
-          </button>
-          <button id="btnClearMarks" type="button">Limpar marcações</button>
-          <button id="btnClearData" class="btn-danger" type="button">
-            Limpar dados locais
-          </button>
+          <div class="more-menu-wrap" id="moreMenuWrap">
+            <button
+              id="btnMoreOptions"
+              class="btn-icon"
+              type="button"
+              aria-label="Mais opções"
+              aria-haspopup="true"
+              aria-expanded="false"
+              aria-controls="moreDropdown"
+              title="Mais opções"
+            >
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                aria-hidden="true"
+              >
+                <circle cx="12" cy="5" r="2" />
+                <circle cx="12" cy="12" r="2" />
+                <circle cx="12" cy="19" r="2" />
+              </svg>
+            </button>
+
+            <div
+              id="moreDropdown"
+              class="dropdown-menu hidden"
+              role="menu"
+              aria-labelledby="btnMoreOptions"
+            >
+              <button
+                id="btnMenuUpdateFiles"
+                class="hidden"
+                type="button"
+                role="menuitem"
+              >
+                Atualizar arquivos
+              </button>
+              <button id="btnClearMarks" type="button" role="menuitem">
+                Limpar marcações
+              </button>
+              <button
+                id="btnClearData"
+                class="menu-item-danger"
+                type="button"
+                role="menuitem"
+              >
+                Apagar dados locais
+              </button>
+            </div>
+          </div>
         </div>
       </header>
 
-      <section class="guide-panel" id="guidePanel">
-        <div class="guide-title">Como baixar seus arquivos no Instagram</div>
-
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          style="display: none"
-          aria-hidden="true"
+      <section id="importCtaBanner" class="import-cta-banner">
+        <div class="import-cta-copy">
+          <h2 class="import-cta-title">Comece importando suas listas</h2>
+          <p class="import-cta-text">
+            Carregue os arquivos exportados do Instagram para cruzar seguidores
+            e quem você segue.
+          </p>
+        </div>
+        <button
+          id="btnOpenImportCta"
+          class="btn-primary-action import-cta-btn"
+          type="button"
+          aria-expanded="true"
+          aria-controls="uploadPanel"
         >
-          <symbol id="svgrepo-510970" viewBox="0 0 24 24" fill="none">
-            <path
-              d="M10.0002 5H8.2002C7.08009 5 6.51962 5 6.0918 5.21799C5.71547 5.40973 5.40973 5.71547 5.21799 6.0918C5 6.51962 5 7.08009 5 8.2002V15.8002C5 16.9203 5 17.4801 5.21799 17.9079C5.40973 18.2842 5.71547 18.5905 6.0918 18.7822C6.5192 19 7.07899 19 8.19691 19H15.8031C16.921 19 17.48 19 17.9074 18.7822C18.2837 18.5905 18.5905 18.2839 18.7822 17.9076C19 17.4802 19 16.921 19 15.8031V14M20 9V4M20 4H15M20 4L13 11"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            />
-          </symbol>
-        </svg>
-
-        <ol class="guide-steps">
-          <li>
-            <a
-              class="guide-link"
-              href="https://accountscenter.instagram.com/info_and_permissions/dyi/?theme=dark"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <span>Toque aqui para iniciar</span>
-              <svg aria-hidden="true"><use href="#svgrepo-510970" /></svg>
-            </a>
-          </li>
-          <li>
-            Toque em <strong>Criar exportação</strong>, selecione seu perfil e
-            escolha <strong>Exportar para dispositivo</strong>.
-          </li>
-          <li>
-            Vá em <strong>Personalizar informações</strong>, toque em
-            <strong>Limpar tudo</strong> e, em <strong>Conexões</strong>, marque
-            apenas <strong>Seguidores e Seguindo</strong>.
-          </li>
-          <li>
-            Escolha <strong>HTML</strong> ou <strong>JSON</strong>, aguarde a
-            exportação ficar pronta e extraia o arquivo <strong>.zip</strong>.
-          </li>
-          <li>
-            Dentro da pasta extraída, abra
-            <strong>connections</strong> &gt;
-            <strong>followers_and_following</strong> e envie os arquivos nos
-            campos abaixo: <strong>Seguindo</strong> (<em>following</em>),
-            <strong>Seguidores</strong> (<em>followers_1</em>) e
-            <strong>Amigos Próximos</strong>
-            (<em>close_friends</em>). Tudo fica salvo apenas no seu navegador.
-          </li>
-        </ol>
+          Importar arquivos
+        </button>
       </section>
 
       <section class="upload-panel" id="uploadPanel">
+        <div class="panel-header">
+          <h2 class="panel-title">Arquivos do Instagram</h2>
+          <button
+            id="btnCloseUpload"
+            class="btn-tonal btn-sm"
+            type="button"
+            aria-label="Fechar seção de importação"
+          >
+            Fechar
+          </button>
+        </div>
+
+        <div class="guide-accordion">
+          <button
+            id="btnToggleGuide"
+            class="guide-trigger"
+            type="button"
+            aria-expanded="false"
+            aria-controls="guideContent"
+          >
+            <span>Como importar meus arquivos?</span>
+            <svg
+              class="chevron-icon"
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              aria-hidden="true"
+            >
+              <path
+                d="M6 9L12 15L18 9"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </button>
+
+          <div id="guideContent" class="guide-content hidden">
+            <ol class="guide-steps">
+              <li>
+                <a
+                  class="guide-link"
+                  href="https://accountscenter.instagram.com/info_and_permissions/dyi/?theme=dark"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span>Toque aqui para iniciar</span>
+                  <svg aria-hidden="true"><use href="#svgrepo-510970" /></svg>
+                </a>
+              </li>
+              <li>
+                Toque em <strong>Criar exportação</strong>, selecione seu perfil
+                e escolha <strong>Exportar para dispositivo</strong>.
+              </li>
+              <li>
+                Vá em <strong>Personalizar informações</strong>, toque em
+                <strong>Limpar tudo</strong> e, em <strong>Conexões</strong>,
+                marque apenas <strong>Seguidores e Seguindo</strong>.
+              </li>
+              <li>
+                Escolha <strong>HTML</strong> ou <strong>JSON</strong>, aguarde
+                a exportação ficar pronta e extraia o arquivo
+                <strong>.zip</strong>.
+              </li>
+              <li>
+                Dentro da pasta extraída, abra
+                <strong>connections</strong> &gt;
+                <strong>followers_and_following</strong> e envie os arquivos nos
+                campos abaixo: <strong>Seguindo</strong> (<em>following</em>),
+                <strong>Seguidores</strong> (<em>followers_1</em>) e
+                <strong>Amigos Próximos</strong>
+                (<em>close_friends</em>).
+              </li>
+            </ol>
+          </div>
+        </div>
+
         <div class="upload-grid">
           <div class="upload-card">
             <label for="fileFollowing">1. Seguindo</label>
@@ -164,23 +262,43 @@
         </div>
 
         <p class="format-note">
+          <strong>Tudo fica salvo apenas no seu navegador.</strong>
           Aceita arquivos nos formatos <strong>HTML</strong> e
           <strong>JSON</strong> exportados do Instagram (você pode selecionar
           mais de um arquivo por caixa, se houver).
         </p>
       </section>
 
-      <section class="stats" id="statsSection"></section>
-
-      <section class="toolbar">
-        <div class="tabs" id="tabs">
-          <button data-tab="only_them" class="active" type="button">
-            Só te seguem
-          </button>
-          <button data-tab="only_me" type="button">Só você segue</button>
-          <button data-tab="mutual" type="button">Mútuos</button>
-          <button data-tab="all" type="button">Todos</button>
+      <section class="overview-section" aria-labelledby="overviewHeading">
+        <div class="section-heading">
+          <h2 id="overviewHeading" class="section-title">Visão geral</h2>
+          <p class="section-subtitle">
+            Veja quem (não) te segue de volta e marque o que já conferiu.
+          </p>
         </div>
+        <div class="stats" id="statsSection"></div>
+      </section>
+
+      <section class="toolbar" aria-label="Filtros e navegação da lista">
+<div class="tabs-wrap" id="tabsWrap">
+  <div class="tabs" id="tabs">
+    <button data-tab="only_me" type="button">Não te seguem</button>
+    <button data-tab="only_them" type="button">Só te seguem</button>
+    <button data-tab="mutual" type="button">Mútuos</button>
+    <button data-tab="all" type="button">Todos</button>
+  </div>
+  <span class="tabs-scroll-hint" aria-hidden="true">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+      <path
+        d="M9 6L15 12L9 18"
+        stroke="currentColor"
+        stroke-width="2.2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+    </svg>
+  </span>
+</div>
 
         <div class="controls-right">
           <input
@@ -188,10 +306,10 @@
             type="search"
             placeholder="Buscar @usuário ou nome..."
           />
-          <select id="actionFilter">
+          <select id="actionFilter" aria-label="Filtrar por marcação">
             <option value="all">Todas as marcações</option>
             <option value="unmarked">Sem marcação</option>
-            <option value="done">OK</option>
+            <option value="done">Revisados (OK)</option>
           </select>
         </div>
       </section>
@@ -211,6 +329,37 @@
         >
       </footer>
     </div>
-<script src="./js/app.js"></script>
+
+    <div id="installFabWrap" class="install-fab-wrap hidden">
+      <button id="btnInstallApp" class="install-fab" type="button">
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          aria-hidden="true"
+        >
+          <path
+            d="M12 4V16M12 16L7 11M12 16L17 11M5 20H19"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+        <span>Instalar app</span>
+      </button>
+      <button
+        id="btnDismissInstall"
+        class="install-fab-close"
+        type="button"
+        aria-label="Ocultar aviso de instalação"
+        title="Ocultar"
+      >
+        ×
+      </button>
+    </div>
+
+    <script src="./js/app.js"></script>
   </body>
 </html>
