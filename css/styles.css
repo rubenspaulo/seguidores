@@ -13,18 +13,18 @@
   --accent-grad: linear-gradient(135deg, #8b5cf6 0%, #ec4899 52%, #f97316 100%);
   --primary: #c084fc;
   --primary-soft: rgba(192, 132, 252, 0.14);
-  --stat-no-follow-back: #fb923c;
-  --stat-only-them: #f472b6;
-  --stat-mutual: #c084fc;
-  --mutual: #34d399;
-  --mutual-bg: rgba(52, 211, 153, 0.14);
-  --mutual-border: rgba(52, 211, 153, 0.42);
-  --only-me: #fb923c;
-  --only-me-bg: rgba(251, 146, 60, 0.15);
-  --only-them: #f472b6;
-  --only-them-bg: rgba(244, 114, 182, 0.15);
-  --cf: #c084fc;
-  --cf-bg: rgba(192, 132, 252, 0.16);
+
+  /* Paleta harmônica derivada do gradiente principal */
+  --tone-no-follow-back: #fb923c;
+  --tone-no-follow-back-bg: rgba(251, 146, 60, 0.15);
+  --tone-only-them: #f472b6;
+  --tone-only-them-bg: rgba(244, 114, 182, 0.15);
+  --tone-mutual: #c084fc;
+  --tone-mutual-bg: rgba(192, 132, 252, 0.15);
+  --tone-mutual-border: rgba(192, 132, 252, 0.4);
+  --tone-close-friends: #a78bfa;
+  --tone-close-friends-bg: rgba(167, 139, 250, 0.16);
+
   --danger: #fb7185;
   --danger-bg: rgba(251, 113, 133, 0.12);
   --danger-border: rgba(251, 113, 133, 0.26);
@@ -50,18 +50,18 @@
     --muted: #5c6478;
     --primary: #7c3aed;
     --primary-soft: rgba(124, 58, 237, 0.12);
-    --stat-no-follow-back: #c2410c;
-    --stat-only-them: #be185d;
-    --stat-mutual: #7c3aed;
-    --mutual: #059669;
-    --mutual-bg: rgba(5, 150, 105, 0.12);
-    --mutual-border: rgba(5, 150, 105, 0.35);
-    --only-me: #c2410c;
-    --only-me-bg: rgba(234, 88, 12, 0.12);
-    --only-them: #be185d;
-    --only-them-bg: rgba(219, 39, 119, 0.12);
-    --cf: #6d28d9;
-    --cf-bg: rgba(109, 40, 217, 0.12);
+
+    /* Paleta harmônica derivada do gradiente principal (modo claro) */
+    --tone-no-follow-back: #c2410c;
+    --tone-no-follow-back-bg: rgba(234, 88, 12, 0.12);
+    --tone-only-them: #be185d;
+    --tone-only-them-bg: rgba(219, 39, 119, 0.12);
+    --tone-mutual: #7c3aed;
+    --tone-mutual-bg: rgba(124, 58, 237, 0.12);
+    --tone-mutual-border: rgba(124, 58, 237, 0.34);
+    --tone-close-friends: #6d28d9;
+    --tone-close-friends-bg: rgba(109, 40, 217, 0.12);
+
     --danger: #dc2626;
     --danger-bg: rgba(220, 38, 38, 0.08);
     --danger-border: rgba(220, 38, 38, 0.24);
@@ -527,9 +527,9 @@ button:active {
 }
 
 .status-pill.loaded {
-  color: var(--mutual);
-  background: var(--mutual-bg);
-  border-color: var(--mutual-border);
+  color: var(--tone-mutual);
+  background: var(--tone-mutual-bg);
+  border-color: var(--tone-mutual-border);
 }
 
 /* Visão geral */
@@ -567,7 +567,7 @@ button:active {
   }
 }
 
-.stat-box {
+.stat-card {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 18px;
@@ -578,7 +578,7 @@ button:active {
   gap: 4px;
 }
 
-.stat-box .num {
+.stat-value {
   font-size: 1.65rem;
   font-weight: 700;
   letter-spacing: -0.03em;
@@ -586,23 +586,23 @@ button:active {
   line-height: 1.15;
 }
 
-.stat-box .num.is-no-follow-back {
-  color: var(--stat-no-follow-back);
+.stat-value.stat-no-follow-back {
+  color: var(--tone-no-follow-back);
 }
 
-.stat-box .num.is-only-them {
-  color: var(--stat-only-them);
+.stat-value.stat-only-them {
+  color: var(--tone-only-them);
 }
 
-.stat-box .num.is-mutual {
-  color: var(--stat-mutual);
+.stat-value.stat-mutual {
+  color: var(--tone-mutual);
 }
 
-.stat-box .num.is-reviewed {
+.stat-value.stat-reviewed {
   color: var(--text);
 }
 
-.stat-box .lbl {
+.stat-label {
   font-size: 0.8rem;
   color: var(--muted);
   font-weight: 500;
@@ -682,11 +682,7 @@ button:active {
   pointer-events: none;
   opacity: 0;
   transition: opacity 0.18s ease;
-  background: linear-gradient(
-    to right,
-    transparent 0%,
-    var(--bg) 72%
-  );
+  background: linear-gradient(to right, transparent 0%, var(--bg) 72%);
   color: var(--muted);
 }
 
@@ -787,7 +783,7 @@ select:focus {
   gap: 10px;
 }
 
-.row {
+.profile-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -803,32 +799,32 @@ select:focus {
     transform 0.12s ease;
 }
 
-.row:hover {
+.profile-row:hover {
   border-color: var(--border-strong);
   background: var(--surface-elevated);
 }
 
-.row.is-done {
+.profile-row.is-done {
   opacity: 0.72;
 }
 
-.row.is-done:hover {
+.profile-row.is-done:hover {
   opacity: 1;
 }
 
-.user-info {
+.profile-info {
   min-width: 0;
   flex: 1;
 }
 
-.handle-line {
+.profile-handle-line {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 8px;
 }
 
-.handle-line a {
+.profile-handle-line a {
   color: var(--text);
   font-weight: 600;
   font-size: 0.94rem;
@@ -837,7 +833,7 @@ select:focus {
   word-break: break-all;
 }
 
-.handle-line a:hover {
+.profile-handle-line a:hover {
   color: var(--primary);
   text-decoration: underline;
 }
@@ -850,29 +846,32 @@ select:focus {
   letter-spacing: 0.01em;
 }
 
-.b-only-them {
-  background: var(--only-them-bg);
-  color: var(--only-them);
-}
-.b-only-me {
-  background: var(--only-me-bg);
-  color: var(--only-me);
-}
-.b-mutual {
-  background: var(--mutual-bg);
-  color: var(--mutual);
-}
-.b-cf {
-  background: var(--cf-bg);
-  color: var(--cf);
+.badge-only-them {
+  background: var(--tone-only-them-bg);
+  color: var(--tone-only-them);
 }
 
-.meta {
+.badge-no-follow-back {
+  background: var(--tone-no-follow-back-bg);
+  color: var(--tone-no-follow-back);
+}
+
+.badge-mutual {
+  background: var(--tone-mutual-bg);
+  color: var(--tone-mutual);
+}
+
+.badge-close-friends {
+  background: var(--tone-close-friends-bg);
+  color: var(--tone-close-friends);
+}
+
+.profile-meta {
   font-size: 0.8rem;
   color: var(--muted);
 }
 
-.actions {
+.profile-actions {
   flex-shrink: 0;
 }
 
@@ -892,9 +891,9 @@ select:focus {
 }
 
 .btn-done.marked {
-  background: var(--mutual-bg);
-  border-color: var(--mutual-border);
-  color: var(--mutual);
+  background: var(--tone-mutual-bg);
+  border-color: var(--tone-mutual-border);
+  color: var(--tone-mutual);
 }
 
 .empty {

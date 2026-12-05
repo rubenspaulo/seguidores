@@ -9,7 +9,7 @@ const state = {
   search: "",
   actionFilter: "all",
   guideVisible: false,
-  uploadVisible: true,
+  uploadVisible: false,
   menuOpen: false,
 };
 
@@ -312,21 +312,21 @@ function render(profiles) {
   const markedCount = profiles.filter((p) => p.decision === "done").length;
 
   document.getElementById("statsSection").innerHTML = `
-    <div class="stat-box">
-      <div class="num is-no-follow-back">${onlyMeCount}</div>
-      <div class="lbl">Não te seguem</div>
+    <div class="stat-card">
+      <div class="stat-value stat-no-follow-back">${onlyMeCount}</div>
+      <div class="stat-label">Não te seguem</div>
     </div>
-    <div class="stat-box">
-      <div class="num is-only-them">${onlyThemCount}</div>
-      <div class="lbl">Só te seguem</div>
+    <div class="stat-card">
+      <div class="stat-value stat-only-them">${onlyThemCount}</div>
+      <div class="stat-label">Só te seguem</div>
     </div>
-    <div class="stat-box">
-      <div class="num is-mutual">${mutualCount}</div>
-      <div class="lbl">Mútuos</div>
+    <div class="stat-card">
+      <div class="stat-value stat-mutual">${mutualCount}</div>
+      <div class="stat-label">Mútuos</div>
     </div>
-    <div class="stat-box">
-      <div class="num is-reviewed">${markedCount}</div>
-      <div class="lbl">Revisados</div>
+    <div class="stat-card">
+      <div class="stat-value stat-reviewed">${markedCount}</div>
+      <div class="stat-label">Revisados</div>
     </div>
   `;
 
@@ -366,30 +366,30 @@ function render(profiles) {
   }
 
   const badgeMap = {
-    only_me: '<span class="badge b-only-me">Não te segue</span>',
-    only_them: '<span class="badge b-only-them">Só te segue</span>',
-    mutual: '<span class="badge b-mutual">Mútuo</span>',
+    only_me: '<span class="badge badge-no-follow-back">Não te segue</span>',
+    only_them: '<span class="badge badge-only-them">Só te segue</span>',
+    mutual: '<span class="badge badge-mutual">Mútuo</span>',
   };
 
   container.innerHTML = filtered
     .map(
       (p) => `
-      <div class="row ${p.decision === "done" ? "is-done" : ""}">
-        <div class="user-info">
-          <div class="handle-line">
+      <div class="profile-row ${p.decision === "done" ? "is-done" : ""}">
+        <div class="profile-info">
+          <div class="profile-handle-line">
             <a
               href="https://www.instagram.com/${p.handle}/"
               target="_blank"
               rel="noopener noreferrer"
               onclick="markDoneOnOpen('${p.handle}')"
             >@${p.handle}</a>
-            ${p.name ? `<span class="meta">${p.name}</span>` : ""}
+            ${p.name ? `<span class="profile-meta">${p.name}</span>` : ""}
             ${badgeMap[p.relation] || ""}
-            ${p.isCloseFriend ? '<span class="badge b-cf">Amigos Próximos</span>' : ""}
+            ${p.isCloseFriend ? '<span class="badge badge-close-friends">Amigos Próximos</span>' : ""}
           </div>
         </div>
 
-        <div class="actions">
+        <div class="profile-actions">
           <button
             type="button"
             class="btn-done ${p.decision === "done" ? "marked" : ""}"
@@ -547,7 +547,7 @@ document.getElementById("btnClearData").addEventListener("click", () => {
   state.decisions = {};
   state.activeTab = "only_me";
   state.guideVisible = false;
-  state.uploadVisible = true;
+  state.uploadVisible = false;
   render([]);
 });
 
